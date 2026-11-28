@@ -1,0 +1,11 @@
+<!doctype html><meta charset="utf-8"><title>rok</title><body>yukleniyor...
+<script>
+(async()=>{
+ const p=new URLSearchParams(location.search);
+ const d=p.get('d'), names=(p.get('f')||'').split(',').filter(Boolean);
+ const files=[];
+ for(const n of names){const r=await fetch(d+'/'+n); const b=await r.blob(); files.push(new File([b],n,{type:n.endsWith('.mp4')?'video/mp4':'image/jpeg'}));}
+ if(window.opener){window.opener.postMessage({rok:true,folder:d,files},'https://business.facebook.com'); document.body.textContent='gonderildi '+files.length; setTimeout(()=>window.close(),500);}
+ else document.body.textContent='opener yok';
+})();
+</script>
